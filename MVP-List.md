@@ -1,6 +1,6 @@
 ### 1. Hosting on Heroky (11/16/2020)
 
-###2. New Account creation, login, and guest/demo login (11/18/2020, 2 Days)
+### 2. New Account creation, login, and guest/demo login (11/18/2020, 2 Days)
 * Users can sign up, sign in, log out
 * Users can use a demo login to try the site
 * Users can't use certain features without logging in (playing music, making playlists, etc)
