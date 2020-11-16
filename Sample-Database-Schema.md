@@ -1,4 +1,4 @@
-## Users
+## `users`
 | Column Name | Data Type | Details |
 |---|---|---|
 | id | integer | not null, primary key |
@@ -11,37 +11,52 @@
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
-## Songs		
+* index on `email, unique: true`
+* index on `username, unique: true`
+* index on `session_token, unique: true`## 
+
+## `songs`		
 | column name |	datatype |details |
 |---|---|---|
-| song | string | not null, indexed |
-| album_id | integer | not null, indexed |
-| artist_id | integer | not null, indexed |
+| id | integer | not null, primary key |
+| song_title | string | not null, indexed |
+| album_id | integer | not null, indexed, foreign key |
 | created_at |	datetime | not null |
 | updated_at | datetime	| not null |
 
-## Albums
+* index on `song_title`
+* `album_id` references `albums`, indexed
+
+## `albums`
 | column name |	datatype |	details |
 |---|---|---|
-| album | string | not null, indexed |
-| song_id | integer | not null, indexed |
-| artist_id | integer | not null, indexed |
+| id | integer | not null, primary key |
+| album_name | string | not null, indexed |
+| artist_id | integer | not null, indexed, foreign key |
 | created_at |	datetime | not null |
 | updated_at | datetime	| not null |
 
-## Artist
-| column name |	datatype |	details |
+* index on `album name`
+* `artist_id` references `artists`, indexed
+
+## `artists`
+| column name |	datatype | details |
 |---|---|---|
-| artist | string | not null, indexed |
-| song_id | integer | not null, indexed |
-| album_id | integer | not null, indexed |
+| id | integer | not null, primary key |
+| artist_name | string | not null, indexed |
 | created_at |	datetime | not null |
 | updated_at | datetime	| not null |
 
-## Playlist
+* index on `artist name`
+
+## `playlists`
 | column name |	datatype |	details |
 |---|---|---|
-| playlist | string | not null, indexed |
-| user_id| integer | not null, indexed |
+| id | integer | not null, primary key |
+| playlist_title | string | not null, indexed |
+| description | text | not null |
+| author_id| integer | not null, indexed |
 | created_at |	datetime | not null |
 | updated_at | datetime	| not null |
+
+* `author_id` references `users`, indexed
