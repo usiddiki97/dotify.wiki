@@ -1,4 +1,4 @@
-### 1. Hosting on Heroky (11/16/2020)
+### 1. Hosting on Heroku (11/16/2020)
 
 ### 2. New Account creation, login, and guest/demo login (11/18/2020, 2 Days)
 * Users can sign up, sign in, log out
